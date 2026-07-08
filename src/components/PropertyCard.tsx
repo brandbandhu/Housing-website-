@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "@/components/AppLink";
 import { Heart, MessageCircle, MapPin, Home, Maximize2 } from "lucide-react";
 import { useState } from "react";
 import type { Property } from "@/data/properties";
@@ -28,7 +28,9 @@ export function PropertyCard({ p, compact = false }: { p: Property; compact?: bo
           aria-label="Save"
           className="absolute top-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-background/90 backdrop-blur hover:bg-background transition"
         >
-          <Heart className={`h-4 w-4 ${saved ? "fill-primary text-primary" : "text-foreground/60"}`} />
+          <Heart
+            className={`h-4 w-4 ${saved ? "fill-primary text-primary" : "text-foreground/60"}`}
+          />
         </button>
       </div>
 
@@ -41,8 +43,14 @@ export function PropertyCard({ p, compact = false }: { p: Property; compact?: bo
         </div>
 
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1"><Home className="h-3 w-3" />{p.bhk}</span>
-          <span className="inline-flex items-center gap-1"><Maximize2 className="h-3 w-3" />{p.area}</span>
+          <span className="inline-flex items-center gap-1">
+            <Home className="h-3 w-3" />
+            {p.bhk}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Maximize2 className="h-3 w-3" />
+            {p.area}
+          </span>
         </div>
 
         <div className="flex items-baseline justify-between">
@@ -52,10 +60,20 @@ export function PropertyCard({ p, compact = false }: { p: Property; compact?: bo
 
         {!compact && (
           <div className="flex gap-2 pt-2 mt-auto">
-            <Link to="/property/$id" params={{ id: p.id }} className="flex-1 rounded-lg gradient-brand text-primary-foreground text-sm font-semibold py-2 text-center hover:opacity-90 transition">
+            <Link
+              to="/property/$id"
+              params={{ id: p.id }}
+              className="flex-1 rounded-lg gradient-brand text-primary-foreground text-sm font-semibold py-2 text-center hover:opacity-90 transition"
+            >
               Contact
             </Link>
-            <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="grid place-items-center h-9 w-9 rounded-lg bg-emerald-brand text-white hover:opacity-90 transition" aria-label="WhatsApp">
+            <a
+              href="https://wa.me/919876543210"
+              target="_blank"
+              rel="noreferrer"
+              className="grid place-items-center h-9 w-9 rounded-lg bg-emerald-brand text-white hover:opacity-90 transition"
+              aria-label="WhatsApp"
+            >
               <MessageCircle className="h-4 w-4" />
             </a>
           </div>
